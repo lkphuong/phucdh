@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Performance Roundtable - Chuyên sâu Web Performance</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0066FF",
+              "background-light": "#F8FAFC",
+              "background-dark": "#0F172A",
+              "surface-light": "#FFFFFF",
+              "surface-dark": "#1E293B",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Space Grotesk", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.75rem",
+              'xl': "1.25rem",
+            },
+          },
+        },
+      };
+    </script>
+<style>
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark .glass {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(0, 102, 255, 0.15), transparent),
+                        radial-gradient(circle at bottom left, rgba(0, 102, 255, 0.05), transparent);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-sans antialiased">
+<nav class="fixed top-0 w-full z-50 glass border-b border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white">bolt</span>
+</div>
+<span class="text-xl font-display font-bold tracking-tight">PHUCDH</span>
+</div>
+<div class="hidden md:flex items-center space-x-8 font-medium">
+<a class="hover:text-primary transition-colors" href="#content">Nội dung</a>
+<a class="hover:text-primary transition-colors" href="#instructor">Giảng viên</a>
+<a class="bg-primary text-white px-6 py-2.5 rounded-full hover:bg-blue-700 transition-all shadow-lg shadow-primary/20" href="#register">Đăng ký ngay</a>
+</div>
+</div>
+</nav>
+<section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden hero-gradient">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+<div>
+<div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-6">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span>Performance Roundtable - Khóa học độc quyền</span>
+</div>
+<h1 class="text-5xl lg:text-7xl font-display font-bold leading-tight mb-8">
+                        Làm chủ <span class="text-primary">Web Performance</span> Chuyên sâu
+                    </h1>
+<p class="text-xl text-slate-600 dark:text-slate-400 mb-10 leading-relaxed max-w-xl">
+                        Nâng tầm kỹ năng Frontend của bạn với các kỹ thuật tối ưu hóa thực chiến. Từ INP, LCP đến CLS - giải mã bí ẩn đằng sau những website triệu traffic có tốc độ bàn thờ.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="inline-flex items-center justify-center bg-primary text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition-all shadow-xl shadow-primary/30" href="#register">
+                            Bắt đầu hành trình
+                            <span class="material-symbols-outlined ml-2">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-8 py-4 rounded-xl font-bold text-lg hover:border-primary transition-all" href="#content">
+                            Xem lộ trình học
+                        </a>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -inset-4 bg-primary/20 blur-3xl rounded-full"></div>
+<div class="relative bg-surface-light dark:bg-surface-dark p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl">
+<div class="grid grid-cols-2 gap-6">
+<div class="p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">speed</span>
+<div class="text-3xl font-bold mb-1">1.5s</div>
+<div class="text-sm text-slate-500 font-medium uppercase tracking-wider">LCP Mục Tiêu</div>
+</div>
+<div class="p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800">
+<span class="material-symbols-outlined text-green-500 text-4xl mb-4">analytics</span>
+<div class="text-3xl font-bold mb-1">10+</div>
+<div class="text-sm text-slate-500 font-medium uppercase tracking-wider">Dự án quy mô lớn</div>
+</div>
+<div class="p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800">
+<span class="material-symbols-outlined text-orange-500 text-4xl mb-4">group</span>
+<div class="text-3xl font-bold mb-1">1k+</div>
+<div class="text-sm text-slate-500 font-medium uppercase tracking-wider">Học viên tin tưởng</div>
+</div>
+<div class="p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800">
+<span class="material-symbols-outlined text-purple-500 text-4xl mb-4">verified</span>
+<div class="text-3xl font-bold mb-1">100%</div>
+<div class="text-sm text-slate-500 font-medium uppercase tracking-wider">Thực chiến</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-surface-light dark:bg-surface-dark border-y border-slate-200 dark:border-slate-800" id="instructor">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid lg:grid-cols-12 gap-16 items-center">
+<div class="lg:col-span-5 relative">
+<div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl ring-8 ring-slate-100 dark:ring-slate-900/50">
+<img alt="Đặng Hoàng Phúc - Chuyên gia Web Performance" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0ujQjHchsk417_3_0Cdt03--Ygq3PGpAyBQ3SKx99q2bxrDvE5curyCV3dCuKFvzN6EeQBu1JASFX4tDeumqPqAJtCqndcqkzPOy62XGrdc8LIVej5lUrNAqHDVFlMiv-HoKF1WLYZnasSN35VZtr9pfhXdU0mTogKRiPMVhMmB6tFzFo2sZG40rFvWH4yhjBqDqx8wiY70vYFqGLEmcOUGQSVNIGBC2wJBflmmKdYIJu4_xVQaOSCND0rEXuAyJm4bntH-ajwsx4w"/>
+</div>
+<div class="absolute -bottom-6 -right-6 bg-primary p-6 rounded-2xl text-white shadow-xl">
+<div class="text-4xl font-bold">10+</div>
+<div class="text-sm opacity-90 uppercase tracking-widest font-semibold">Năm kinh nghiệm</div>
+</div>
+</div>
+<div class="lg:col-span-7">
+<h2 class="text-sm font-bold text-primary uppercase tracking-[0.2em] mb-4">Người dẫn dắt</h2>
+<h3 class="text-4xl lg:text-5xl font-display font-bold mb-8">Đặng Hoàng Phúc</h3>
+<div class="prose prose-lg dark:prose-invert max-w-none text-slate-600 dark:text-slate-400">
+<p class="mb-6">
+                            Với hơn 10 năm kinh nghiệm chinh chiến tại các tập đoàn công nghệ hàng đầu, Đặng Hoàng Phúc là một trong những chuyên gia hàng đầu về Web Performance tại Việt Nam. Ông đã trực tiếp tham gia tối ưu hóa cho các hệ thống phục vụ hàng triệu người dùng, đạt được những chỉ số kỷ lục về Core Web Vitals.
+                        </p>
+<div class="grid sm:grid-cols-2 gap-6 mt-8">
+<div class="flex items-start space-x-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-slate-700 dark:text-slate-200 font-medium">Chuyên gia tối ưu hóa INP, LCP, và CLS</span>
+</div>
+<div class="flex items-start space-x-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-slate-700 dark:text-slate-200 font-medium">Mentor cho hàng trăm Frontend Engineer</span>
+</div>
+<div class="flex items-start space-x-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-slate-700 dark:text-slate-200 font-medium">Kinh nghiệm xử lý quy mô lớn (Enterprise Scale)</span>
+</div>
+<div class="flex items-start space-x-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-slate-700 dark:text-slate-200 font-medium">Xây dựng kiến trúc frontend hiệu suất cao</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24" id="content">
+<div class="max-w-7xl mx-auto px-6 text-center mb-16">
+<h2 class="text-sm font-bold text-primary uppercase tracking-[0.2em] mb-4">Lộ trình học tập</h2>
+<h3 class="text-4xl font-display font-bold">Nội dung Chuyên sâu</h3>
+<p class="mt-4 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Tập trung vào những kỹ năng cốt lõi giúp bạn giải quyết các bài toán performance phức tạp nhất trong thực tế.</p>
+</div>
+<div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="group p-8 bg-surface-light dark:bg-surface-dark rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-2xl hover:shadow-primary/5">
+<div class="text-5xl font-display font-bold text-slate-200 dark:text-slate-800 mb-6 group-hover:text-primary/20 transition-colors">01</div>
+<h4 class="text-xl font-bold mb-4">Core Web Vitals Deep Dive</h4>
+<p class="text-slate-600 dark:text-slate-400 mb-6 text-sm leading-relaxed">
+                    Hiểu sâu về các chỉ số đo lường trải nghiệm người dùng hiện đại. Tại sao Google lại ưu tiên INP hơn FID? Làm sao để đo lường chính xác trong môi trường thực tế (RUM)?
+                </p>
+<ul class="space-y-3 text-sm font-medium">
+<li class="flex items-center text-slate-500"><span class="material-symbols-outlined text-primary text-lg mr-2">bolt</span>Tối ưu hóa INP</li>
+<li class="flex items-center text-slate-500"><span class="material-symbols-outlined text-primary text-lg mr-2">bolt</span>Kiểm soát LCP &amp; CLS</li>
+</ul>
+</div>
+<div class="group p-8 bg-surface-light dark:bg-surface-dark rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-2xl hover:shadow-primary/5">
+<div class="text-5xl font-display font-bold text-slate-200 dark:text-slate-800 mb-6 group-hover:text-primary/20 transition-colors">02</div>
+<h4 class="text-xl font-bold mb-4">Advanced Rendering Patterns</h4>
+<p class="text-slate-600 dark:text-slate-400 mb-6 text-sm leading-relaxed">
+                    Khám phá sự khác biệt giữa SSR, SSG, ISR và Island Architecture. Tại sao kiến trúc render lại là chìa khóa then chốt cho tốc độ tải trang ban đầu và khả năng tương tác.
+                </p>
+<ul class="space-y-3 text-sm font-medium">
+<li class="flex items-center text-slate-500"><span class="material-symbols-outlined text-primary text-lg mr-2">bolt</span>Hydration Optimization</li>
+<li class="flex items-center text-slate-500"><span class="material-symbols-outlined text-primary text-lg mr-2">bolt</span>Partial Prerendering</li>
+</ul>
+</div>
+<div class="group p-8 bg-surface-light dark:bg-surface-dark rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-2xl hover:shadow-primary/5">
+<div class="text-5xl font-display font-bold text-slate-200 dark:text-slate-800 mb-6 group-hover:text-primary/20 transition-colors">03</div>
+<h4 class="text-xl font-bold mb-4">Network &amp; Resource Strategy</h4>
+<p class="text-slate-600 dark:text-slate-400 mb-6 text-sm leading-relaxed">
+                    Làm chủ cách trình duyệt ưu tiên tải tài nguyên. Sử dụng linh hoạt Prefetch, Preload, và HTTP/3 để đẩy nhanh tốc độ truyền tải dữ liệu.
+                </p>
+<ul class="space-y-3 text-sm font-medium">
+<li class="flex items-center text-slate-500"><span class="material-symbols-outlined text-primary text-lg mr-2">bolt</span>Critical Path CSS</li>
+<li class="flex items-center text-slate-500"><span class="material-symbols-outlined text-primary text-lg mr-2">bolt</span>Resource Prioritization</li>
+</ul>
+</div>
+<div class="group p-8 bg-surface-light dark:bg-surface-dark rounded-3xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-2xl hover:shadow-primary/5">
+<div class="text-5xl font-display font-bold text-slate-200 dark:text-slate-800 mb-6 group-hover:text-primary/20 transition-colors">04</div>
+<h4 class="text-xl font-bold mb-4">Performance Tooling &amp; Audit</h4>
+<p class="text-slate-600 dark:text-slate-400 mb-6 text-sm leading-relaxed">
+                    Sử dụng thành thạo Chrome DevTools, Lighthouse, WebPageTest để phân tích và chẩn đoán các "điểm nghẽn" hiệu năng một cách khoa học.
+                </p>
+<ul class="space-y-3 text-sm font-medium">
+<li class="flex items-center text-slate-500"><span class="material-symbols-outlined text-primary text-lg mr-2">bolt</span>Flame Chart Analysis</li>
+<li class="flex items-center text-slate-500"><span class="material-symbols-outlined text-primary text-lg mr-2">bolt</span>Custom Performance Metrics</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="py-24 bg-primary relative overflow-hidden" id="register">
+<div class="absolute inset-0 opacity-10">
+<svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"></path>
+</pattern>
+</defs>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<div class="max-w-7xl mx-auto px-6 relative">
+<div class="bg-white dark:bg-slate-900 rounded-[2.5rem] p-8 lg:p-16 shadow-2xl flex flex-col lg:flex-row items-center gap-16">
+<div class="flex-1">
+<h2 class="text-4xl lg:text-5xl font-display font-bold mb-6">Sẵn sàng nâng tầm sự nghiệp?</h2>
+<p class="text-xl text-slate-600 dark:text-slate-400 mb-10">
+                        Đừng bỏ lỡ cơ hội học tập cùng những chuyên gia hàng đầu và gia nhập cộng đồng PhucDH.
+                    </p>
+<div class="inline-block p-8 bg-primary/5 dark:bg-primary/10 rounded-3xl border border-primary/20 mb-8">
+<div class="text-sm font-bold text-primary uppercase tracking-widest mb-2">Học phí đầu tư</div>
+<div class="text-4xl font-display font-bold">4.990.000đ</div>
+<div class="text-slate-500 mt-2">Đã bao gồm tất cả tài liệu &amp; hỗ trợ 1:1</div>
+</div>
+<div class="flex items-center space-x-6">
+<div class="flex -space-x-4">
+<img alt="Student" class="w-12 h-12 rounded-full border-4 border-white dark:border-slate-900" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDHZYvjOlQytlzexUYXr-GLhNAesJsIlo0XmET9PlKSvhyj1kRbMmIQPufyTBVwonl3F3H7_513B2PLC-IYa4e_t-yulfjV0qyD-I09XYw-BN2JllnBaHRoxyoGS0JdMPvjym6poriB2B-0VLiehs-FKhTaR_dLwV5hVduEa63voGoY6QlxjSGvPZkBnKxX_Ne2wYITaUxz8ecZZhXyHBG-G2DDDx6fJZuhJ-MguD5LXZTwO4zQ6bB90PtrAF2cOLo6DueuYRi6mwu"/>
+<img alt="Student" class="w-12 h-12 rounded-full border-4 border-white dark:border-slate-900" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCRjciMHgntEhdqTAtf2_dx2lGw8EE1gciembpCKAB3ZM1jBJJCbTTQHrJS__JR_sJMyAsJXMu3S1_xoxb8iMddZU2LcQDvo2vDIByxI3sQxbFADq3uijdYZWLCq3sC-kbTSBL5NfegfPsll8a-UyXmjODSgeWmk3UPHgHMOhOdWTyzl-xfxPVuT0ACTMMAqcAXWfoHwCEEOkUxc_ZdOEZmySbnsTje0T4vDPfweYEBtNWFhjnOORzFna5hE1jhuRfZy1zzTPbU21a"/>
+<img alt="Student" class="w-12 h-12 rounded-full border-4 border-white dark:border-slate-900" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANfKHAS4v5C2JECLSWHa67ggr1B2X2h-93sjZFuzTjsphLNZEF2mgisUJ0sOAKvpLI9I90cRc3e6pDtvCBeaJ0s5LMnghDWxAFrDbhEmE9MlwUPYaRSP6EsngmiRR-d_UsUPhEUd1sodKFfb9ivX0awwC1rDDZugCx9NZjpShl5w_quljd4dk4zIfpQRSnH_iSnfc-OkdR8I_ZcCj59akDKA7a9dbkktCBd_Y8-DG4GzLxVEMVDmgwzJoaDOX7B4qskT8pcV1ZXJ08"/>
+<div class="w-12 h-12 rounded-full border-4 border-white dark:border-slate-900 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-500">+1k</div>
+</div>
+<span class="text-slate-600 dark:text-slate-400 font-medium">Học viên đã tham gia</span>
+</div>
+</div>
+<div class="w-full lg:w-80 shrink-0">
+<div class="bg-white p-6 rounded-3xl shadow-xl border border-slate-100 flex flex-col items-center">
+<div class="bg-slate-50 p-4 rounded-2xl mb-4">
+<img alt="Quét mã QR để đăng ký" class="w-full h-auto" src="https://lh3.googleusercontent.com/aida/ADBb0uhR-2oVYo46hYups288JoPAcH1vOv3y5VxthgeRaPSpu0jVp9cCoGFHx3uwRf6jJX4i-CxhUzFv4vXgfWsDe9niilzmfmzn7_gFq0hFMJyoFcvxLj193-gI-CVowioiNi0Eg_l73I9YFqiVeNGXi-8-Ms_wIwIQoS69Gck8k6NvW7ovMIzVGrZ5dmxZiV8ChyJckooZ-P6jDRFhI8q9otIyXHL1iLPgTSuOO4w51Gju-YfAN1Pi0iUPAclkUhDOtxQzoe3SBPRSYDg"/>
+</div>
+<p class="text-center text-slate-800 font-bold mb-2">Quét mã để đăng ký</p>
+<p class="text-center text-slate-500 text-sm">Thao tác nhanh gọn trong 30 giây</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer class="py-12 border-t border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-6 flex flex-col md:row items-center justify-between gap-8">
+<div class="flex items-center space-x-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm">bolt</span>
+</div>
+<span class="text-lg font-display font-bold tracking-tight">PHUCDH</span>
+</div>
+<div class="text-slate-500 text-sm font-medium">
+                © 2024 PhucDH. Tất cả quyền được bảo lưu.
+            </div>
+<div class="flex space-x-6">
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">Facebook</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">LinkedIn</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">Youtube</a>
+</div>
+</div>
+</footer>
+</body></html>
